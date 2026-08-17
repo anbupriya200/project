@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDaily – Your Everyday Wellness Companion</title>
+  <meta name="description" content="Plan your daily routine, track hydration, exercise, meals, sleep, mood, habits, and build a healthier lifestyle with MyDaily.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom CSS Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen font-sans">
+
+  <!-- Ambient Animated Background Blobs -->
+  <div class="bg-ambient-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Fixed Navigation Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 header-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 text-2xl font-bold text-emerald-400 hover:opacity-90 transition-opacity">
+        <span class="text-3xl">🌿</span>
+        <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 bg-clip-text text-transparent">MyDaily</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="routine.html" class="nav-link">My Routine</a>
+        <a href="health.html" class="nav-link">Health</a>
+        <a href="#habits" class="nav-link">Habits</a>
+        <a href="progress.html" class="nav-link">Progress</a>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="hidden lg:flex items-center gap-4">
+        
+        <!-- Header XP Progress Widget -->
+        <div class="xp-header-widget">
+          <span id="header-user-level">Lvl 3</span>
+          <div class="w-16 h-2 bg-emerald-900/60 rounded-full overflow-hidden">
+            <div id="header-xp-bar" class="h-full bg-emerald-400 transition-all" style="width: 70%;"></div>
+          </div>
+          <span id="header-user-xp" class="text-xs font-extrabold">350/400 XP</span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-emerald-950/60 text-emerald-300 px-3.5 py-1.5 rounded-full border border-emerald-500/30 text-xs font-semibold">
+          <span>📅</span>
+          <span id="header-date">Today</span>
+        </div>
+        
+        <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700 shadow-sm">
+          <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-xs">A</span>
+          <span class="text-xs font-semibold text-gray-200">Anbupriya</span>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-2xl p-2 focus:outline-none text-gray-200">
+        🍔
+      </button>
+
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 space-y-3">
+      <a href="index.html" class="block font-semibold text-emerald-400">Home</a>
+      <a href="routine.html" class="block text-gray-300">My Routine</a>
+      <a href="health.html" class="block text-gray-300">Health Tracker</a>
+      <a href="#habits" class="block text-gray-300">Habits</a>
+      <a href="progress.html" class="block text-gray-300">Progress & Badges</a>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
+
+    <!-- 1. HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-6">
+      
+      <!-- Left Text Content -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/60 text-emerald-300 text-sm font-semibold border border-emerald-500/30">
+          <span>✨</span> Your Personal Everyday Wellness Companion
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-100 leading-tight">
+          Build Better Days, <br>
+          <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 bg-clip-text text-transparent">One Habit at a Time.</span>
+        </h1>
+        <p class="text-lg text-gray-300 max-w-2xl leading-relaxed">
+          Plan your routine, track your health, stay hydrated, move your body and create healthier everyday habits in one peaceful dark companion.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#daily-overview" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-8 py-4 rounded-2xl shadow-lg shadow-emerald-500/30 transition-all transform hover:-translate-y-1 flex items-center gap-2">
+            <span>🚀</span> Start My Day
+          </a>
+          <a href="progress.html" class="bg-slate-800/90 hover:bg-slate-700 text-gray-100 font-semibold px-8 py-4 rounded-2xl border border-slate-700 shadow-sm transition-all transform hover:-translate-y-1 flex items-center gap-2">
+            <span>📊</span> View Progress
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Visual Illustration & Floating Glass Cards -->
+      <div class="lg:col-span-5 relative flex justify-center py-8">
+        
+        <!-- Background Glow SVG -->
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 via-sky-500/20 to-purple-500/20 rounded-full blur-3xl -z-10"></div>
+
+        <!-- Central Wellness SVG Graphic -->
+        <div class="w-80 h-80 sm:w-96 sm:h-96 rounded-3xl bg-slate-900/80 backdrop-blur-md p-6 border border-slate-700/80 shadow-2xl flex items-center justify-center relative">
+          <svg class="w-full h-full text-emerald-400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="200" cy="200" r="160" fill="rgba(16, 185, 129, 0.1)" />
+            <path d="M200 80C140 80 100 130 100 200C100 270 140 320 200 320C260 320 300 270 300 200C300 130 260 80 200 80Z" fill="#10B981" opacity="0.25"/>
+            <!-- Plant Leaf Center -->
+            <path d="M200 120C160 160 160 240 200 280C240 240 240 160 200 120Z" fill="#10B981" />
+            <path d="M200 120V280" stroke="#0B1329" stroke-width="4" stroke-linecap="round" />
+            <path d="M200 180L170 160" stroke="#0B1329" stroke-width="4" stroke-linecap="round" />
+            <path d="M200 220L230 200" stroke="#0B1329" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Floating Cards -->
+        <div class="absolute -top-4 -left-4 wellness-card p-3 px-4 flex items-center gap-3 animate-float shadow-xl">
+          <span class="text-2xl">💧</span>
+          <div>
+            <div class="text-xs text-gray-400 font-medium">Hydration</div>
+            <div class="text-sm font-bold text-sky-400">5 / 8 Glasses</div>
+          </div>
+        </div>
+
+        <div class="absolute top-12 -right-6 wellness-card p-3 px-4 flex items-center gap-3 animate-float-delayed shadow-xl">
+          <span class="text-2xl">😴</span>
+          <div>
+            <div class="text-xs text-gray-400 font-medium">Sleep Goal</div>
+            <div class="text-sm font-bold text-purple-400">7h 20m</div>
+          </div>
+        </div>
+
+        <div class="absolute -bottom-4 -left-6 wellness-card p-3 px-4 flex items-center gap-3 animate-float-delayed shadow-xl">
+          <span class="text-2xl">🏃</span>
+          <div>
+            <div class="text-xs text-gray-400 font-medium">Exercise</div>
+            <div class="text-sm font-bold text-emerald-400">25 mins</div>
+          </div>
+        </div>
+
+        <div class="absolute -bottom-6 right-2 wellness-card p-3 px-4 flex items-center gap-3 animate-float shadow-xl">
+          <span class="text-2xl">🥗</span>
+          <div>
+            <div class="text-xs text-gray-400 font-medium">Healthy Meals</div>
+            <div class="text-sm font-bold text-orange-400">2 / 4 Logged</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 2. DAILY OVERVIEW SECTION -->
+    <section id="daily-overview" class="space-y-6">
+      <div>
+        <h2 class="text-3xl font-bold text-gray-100">Good Day, Anbupriya! ☀️</h2>
+        <p class="text-gray-400">Here's your wellness summary for today.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Water Card -->
+        <div class="wellness-card card-blue p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">💧</span>
+            <span id="overview-water-pct" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-950 text-sky-300 border border-sky-800">63%</span>
+          </div>
+          <div class="my-4">
+            <h3 class="text-sm font-semibold text-gray-400">Water Intake</h3>
+            <div id="overview-water-val" class="text-2xl font-extrabold text-gray-100">5 / 8 glasses</div>
+          </div>
+          <div class="progress-container">
+            <div id="overview-water-bar" class="progress-bar-fill" style="width: 63%;"></div>
+          </div>
+        </div>
+
+        <!-- Sleep Card -->
+        <div class="wellness-card card-lavender p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">😴</span>
+            <span id="overview-sleep-pct" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-950 text-purple-300 border border-purple-800">92%</span>
+          </div>
+          <div class="my-4">
+            <h3 class="text-sm font-semibold text-gray-400">Sleep Duration</h3>
+            <div id="overview-sleep-val" class="text-2xl font-extrabold text-gray-100">7h 20m</div>
+          </div>
+          <div class="progress-container">
+            <div id="overview-sleep-bar" class="progress-bar-fill" style="width: 92%;"></div>
+          </div>
+        </div>
+
+        <!-- Exercise Card -->
+        <div class="wellness-card card-green p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🏃</span>
+            <span id="overview-ex-pct" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">83%</span>
+          </div>
+          <div class="my-4">
+            <h3 class="text-sm font-semibold text-gray-400">Exercise</h3>
+            <div id="overview-ex-val" class="text-2xl font-extrabold text-gray-100">25 min</div>
+          </div>
+          <div class="progress-container">
+            <div id="overview-ex-bar" class="progress-bar-fill" style="width: 83%;"></div>
+          </div>
+        </div>
+
+        <!-- Meals Card -->
+        <div class="wellness-card card-peach p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🥗</span>
+            <span id="overview-meals-pct" class="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-950 text-orange-300 border border-orange-800">50%</span>
+          </div>
+          <div class="my-4">
+            <h3 class="text-sm font-semibold text-gray-400">Healthy Meals</h3>
+            <div id="overview-meals-val" class="text-2xl font-extrabold text-gray-100">2 / 4 logged</div>
+          </div>
+          <div class="progress-container">
+            <div id="overview-meals-bar" class="progress-bar-fill" style="width: 50%;"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. MY DAILY ROUTINE TIMELINE WITH CATEGORY FILTER -->
+    <section class="wellness-card p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-800 pb-4">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+            <span>⏰</span> Today's Daily Routine
+          </h2>
+          <p class="text-sm text-gray-400">Stay on track from morning till bedtime.</p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <span id="routine-progress-pct" class="text-sm font-bold text-emerald-400">50% Completed</span>
+            <div class="w-32 h-2 bg-gray-800 rounded-full mt-1 overflow-hidden">
+              <div id="routine-progress-bar" class="h-full bg-emerald-500 transition-all" style="width: 50%;"></div>
+            </div>
+          </div>
+          <button onclick="openModal('modal-add-routine')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm shadow-md transition-all">
+            + Add Routine
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button onclick="filterRoutinesCategory('All')" class="routine-filter-pill filter-pill active" data-category="All">All Tasks</button>
+        <button onclick="filterRoutinesCategory('Morning')" class="routine-filter-pill filter-pill" data-category="Morning">Morning 🌅</button>
+        <button onclick="filterRoutinesCategory('Fitness')" class="routine-filter-pill filter-pill" data-category="Fitness">Fitness 🏃</button>
+        <button onclick="filterRoutinesCategory('Food')" class="routine-filter-pill filter-pill" data-category="Food">Food 🥗</button>
+        <button onclick="filterRoutinesCategory('Work')" class="routine-filter-pill filter-pill" data-category="Work">Work 💻</button>
+        <button onclick="filterRoutinesCategory('Relaxation')" class="routine-filter-pill filter-pill" data-category="Relaxation">Relaxation 📖</button>
+        <button onclick="filterRoutinesCategory('Sleep')" class="routine-filter-pill filter-pill" data-category="Sleep">Sleep 😴</button>
+      </div>
+
+      <!-- Routine Timeline Container -->
+      <div id="routine-timeline-container" class="pt-4 space-y-2">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 4. HEALTHY HABITS SECTION WITH SEARCH -->
+    <section id="habits" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+            <span>✨</span> Today's Healthy Habits
+          </h2>
+          <p class="text-sm text-gray-400">Track micro-habits that build long-term wellness (+30 XP each).</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <input type="text" oninput="handleHabitSearchInput(this.value)" placeholder="Search habits..." class="px-4 py-2 text-sm rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-900 text-gray-100">
+          <button onclick="openModal('modal-add-habit')" class="bg-slate-800 hover:bg-slate-700 text-gray-100 px-4 py-2 rounded-xl font-semibold text-sm border border-slate-700 shadow-sm whitespace-nowrap">
+            + Custom Habit
+          </button>
+        </div>
+      </div>
+
+      <div id="habits-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 5. HYDRATION TRACKER WITH PRESETS -->
+    <section class="wellness-card card-blue p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+            <span>💧</span> Stay Hydrated
+          </h2>
+          <p class="text-sm text-gray-400">Proper water intake keeps your energy, skin, and mind sharp.</p>
+        </div>
+        <div class="text-right">
+          <div id="hydration-counter" class="text-2xl font-black text-sky-400">5 / 8 glasses</div>
+          <p id="hydration-message" class="text-xs font-semibold text-sky-300">Great start! Keep going! 💧</p>
+        </div>
+      </div>
+
+      <div class="progress-container h-3">
+        <div id="hydration-bar" class="progress-bar-fill" style="width: 63%;"></div>
+      </div>
+
+      <!-- 8 Water Drop Buttons -->
+      <div id="hydration-drops-container" class="flex flex-wrap items-center justify-center gap-6 py-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <button onclick="addWaterPreset(1, event)" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition-all text-sm">
+          + 1 Glass (250ml)
+        </button>
+        <button onclick="addWaterPreset(2, event)" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow-md transition-all text-sm">
+          + 2 Glasses (500ml)
+        </button>
+        <button onclick="resetWater()" class="bg-slate-800 hover:bg-slate-700 text-gray-300 font-semibold px-4 py-2.5 rounded-xl border border-slate-700 text-sm">
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. EXERCISE WORKOUT CARDS WITH LIVE TIMER -->
+    <section class="space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+            <span>🏃</span> Move Your Body
+          </h2>
+          <p class="text-sm text-gray-400">Pick a workout to launch the live interactive countdown timer (+50 XP).</p>
+        </div>
+        <div class="flex items-center gap-4 text-sm font-semibold">
+          <span class="text-emerald-300 bg-emerald-950/60 px-3 py-1.5 rounded-full border border-emerald-500/30">Total: <strong id="exercise-min-val">25 mins</strong></span>
+          <span class="text-orange-300 bg-orange-950/60 px-3 py-1.5 rounded-full border border-orange-500/30"><strong id="exercise-cal-val">180 kcal</strong></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        
+        <!-- Walking -->
+        <div class="wellness-card p-5 flex flex-col justify-between hover:border-emerald-400">
+          <div>
+            <div class="text-3xl">🚶</div>
+            <h3 class="font-bold text-gray-100 mt-2">Brisk Walking</h3>
+            <p class="text-xs text-gray-400">30 mins • 150 kcal</p>
+            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 mt-2">Easy</span>
+          </div>
+          <button onclick="selectExercise('Brisk Walking', 30, 150)" class="mt-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition-all shadow-sm">
+            Launch Timer ▶
+          </button>
+        </div>
+
+        <!-- Stretching -->
+        <div class="wellness-card p-5 flex flex-col justify-between hover:border-emerald-400">
+          <div>
+            <div class="text-3xl">🧘</div>
+            <h3 class="font-bold text-gray-100 mt-2">Stretching</h3>
+            <p class="text-xs text-gray-400">15 mins • 60 kcal</p>
+            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 mt-2">Easy</span>
+          </div>
+          <button onclick="selectExercise('Stretching', 15, 60)" class="mt-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition-all shadow-sm">
+            Launch Timer ▶
+          </button>
+        </div>
+
+        <!-- Yoga -->
+        <div class="wellness-card p-5 flex flex-col justify-between hover:border-emerald-400">
+          <div>
+            <div class="text-3xl">🧘‍♀️</div>
+            <h3 class="font-bold text-gray-100 mt-2">Vinyasa Yoga</h3>
+            <p class="text-xs text-gray-400">20 mins • 90 kcal</p>
+            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800 mt-2">Moderate</span>
+          </div>
+          <button onclick="selectExercise('Vinyasa Yoga', 20, 90)" class="mt-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition-all shadow-sm">
+            Launch Timer ▶
+          </button>
+        </div>
+
+        <!-- Running -->
+        <div class="wellness-card p-5 flex flex-col justify-between hover:border-emerald-400">
+          <div>
+            <div class="text-3xl">🏃</div>
+            <h3 class="font-bold text-gray-100 mt-2">Outdoor Jogging</h3>
+            <p class="text-xs text-gray-400">20 mins • 220 kcal</p>
+            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-orange-950 text-orange-300 border border-orange-800 mt-2">Intense</span>
+          </div>
+          <button onclick="selectExercise('Outdoor Jogging', 20, 220)" class="mt-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition-all shadow-sm">
+            Launch Timer ▶
+          </button>
+        </div>
+
+        <!-- Home Workout -->
+        <div class="wellness-card p-5 flex flex-col justify-between hover:border-emerald-400">
+          <div>
+            <div class="text-3xl">🏋️</div>
+            <h3 class="font-bold text-gray-100 mt-2">HIIT Workout</h3>
+            <p class="text-xs text-gray-400">25 mins • 180 kcal</p>
+            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800 mt-2">Moderate</span>
+          </div>
+          <button onclick="selectExercise('HIIT Workout', 25, 180)" class="mt-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition-all shadow-sm">
+            Launch Timer ▶
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. MEAL TRACKER & SLEEP TRACKER GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Meal Tracker (7 Cols) -->
+      <section class="lg:col-span-7 wellness-card card-peach p-8 space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+            <span>🥗</span> Healthy Meals Tracker
+          </h2>
+          <p class="text-sm text-gray-400">Track wholesome nutritious food throughout your day (+20 XP each).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- Breakfast -->
+          <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 shadow-sm flex items-start justify-between">
+            <div>
+              <span class="text-xs font-bold text-orange-300 bg-orange-950/60 px-2 py-0.5 rounded border border-orange-800">🌅 Breakfast</span>
+              <h4 class="font-semibold text-gray-100 mt-2">Idli + Sambar + Fruits</h4>
+              <p class="text-xs text-gray-400">~350 kcal • High Fiber</p>
+            </div>
+            <div id="meal-check-breakfast" class="custom-checkbox" onclick="toggleMeal('breakfast', event)"></div>
+          </div>
+
+          <!-- Lunch -->
+          <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 shadow-sm flex items-start justify-between">
+            <div>
+              <span class="text-xs font-bold text-orange-300 bg-orange-950/60 px-2 py-0.5 rounded border border-orange-800">🍱 Lunch</span>
+              <h4 class="font-semibold text-gray-100 mt-2">Rice + Vegetables + Protein</h4>
+              <p class="text-xs text-gray-400">~550 kcal • Balanced Meal</p>
+            </div>
+            <div id="meal-check-lunch" class="custom-checkbox" onclick="toggleMeal('lunch', event)"></div>
+          </div>
+
+          <!-- Snack -->
+          <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 shadow-sm flex items-start justify-between">
+            <div>
+              <span class="text-xs font-bold text-orange-300 bg-orange-950/60 px-2 py-0.5 rounded border border-orange-800">🍎 Snack</span>
+              <h4 class="font-semibold text-gray-100 mt-2">Fruits + Almonds & Nuts</h4>
+              <p class="text-xs text-gray-400">~180 kcal • Healthy Fats</p>
+            </div>
+            <div id="meal-check-snack" class="custom-checkbox" onclick="toggleMeal('snack', event)"></div>
+          </div>
+
+          <!-- Dinner -->
+          <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 shadow-sm flex items-start justify-between">
+            <div>
+              <span class="text-xs font-bold text-orange-300 bg-orange-950/60 px-2 py-0.5 rounded border border-orange-800">🍲 Dinner</span>
+              <h4 class="font-semibold text-gray-100 mt-2">Chapati + Vegetable Curry</h4>
+              <p class="text-xs text-gray-400">~400 kcal • Light Evening Meal</p>
+            </div>
+            <div id="meal-check-dinner" class="custom-checkbox" onclick="toggleMeal('dinner', event)"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Sleep Tracker (5 Cols) -->
+      <section class="lg:col-span-5 wellness-card card-lavender p-8 space-y-6 flex flex-col justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+            <span>😴</span> Last Night's Sleep
+          </h2>
+          <p class="text-sm text-gray-400">Target: 8 hours</p>
+        </div>
+
+        <!-- Sleep Gauge Ring -->
+        <div class="flex items-center justify-center my-4">
+          <div class="relative w-40 h-40 flex items-center justify-center">
+            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" class="circle-bg" />
+              <circle cx="60" cy="60" r="50" class="circle-progress stroke-purple-400" style="stroke-dasharray: 314; stroke-dashoffset: 30;" />
+            </svg>
+            <div class="absolute text-center">
+              <div id="sleep-display-val" class="text-2xl font-extrabold text-purple-200">7h 20m</div>
+              <div class="text-xs text-purple-400 font-semibold">92% of target</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sleep Quality Selector -->
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Sleep Quality</label>
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <button onclick="selectSleepQuality('Poor', event)" class="sleep-quality-pill py-2 px-1 rounded-xl bg-purple-950/60 text-purple-300 border border-purple-800 font-semibold transition-colors" data-quality="Poor">😫 Poor</button>
+            <button onclick="selectSleepQuality('Average', event)" class="sleep-quality-pill py-2 px-1 rounded-xl bg-purple-950/60 text-purple-300 border border-purple-800 font-semibold transition-colors" data-quality="Average">😐 Avg</button>
+            <button onclick="selectSleepQuality('Good', event)" class="sleep-quality-pill py-2 px-1 rounded-xl bg-purple-950/60 text-purple-300 border border-purple-800 font-semibold transition-colors" data-quality="Good">🙂 Good</button>
+            <button onclick="selectSleepQuality('Excellent', event)" class="sleep-quality-pill py-2 px-1 rounded-xl bg-purple-950/60 text-purple-300 border border-purple-800 font-semibold transition-colors" data-quality="Excellent">😴 Great</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 8. MOOD CHECK-IN SECTION -->
+    <section class="wellness-card p-8 space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+          <span>💛</span> How are you feeling today?
+        </h2>
+        <p class="text-sm text-gray-400">Tap your current mood to get a recommendation and earn +15 XP.</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+        <div onclick="selectMood('Happy', 'Keep that positive energy going! ✨', event)" class="mood-card text-center" data-mood="Happy">
+          <div class="text-4xl">😊</div>
+          <h4 class="font-bold text-gray-100 mt-2">Happy</h4>
+        </div>
+        <div onclick="selectMood('Calm', 'Take a moment to enjoy your calm state. 🧘', event)" class="mood-card text-center" data-mood="Calm">
+          <div class="text-4xl">😌</div>
+          <h4 class="font-bold text-gray-100 mt-2">Calm</h4>
+        </div>
+        <div onclick="selectMood('Normal', 'A steady day is a peaceful day. 🌿', event)" class="mood-card text-center" data-mood="Normal">
+          <div class="text-4xl">😐</div>
+          <h4 class="font-bold text-gray-100 mt-2">Normal</h4>
+        </div>
+        <div onclick="selectMood('Sad', 'Be gentle with yourself today. Take rest. 💙', event)" class="mood-card text-center" data-mood="Sad">
+          <div class="text-4xl">😔</div>
+          <h4 class="font-bold text-gray-100 mt-2">Sad</h4>
+        </div>
+        <div onclick="selectMood('Stressed', 'Take a short break, drink water and breathe. 💨', event)" class="mood-card text-center" data-mood="Stressed">
+          <div class="text-4xl">😡</div>
+          <h4 class="font-bold text-gray-100 mt-2">Stressed</h4>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 flex items-center gap-3">
+        <span class="text-2xl">💡</span>
+        <p id="mood-recommendation-msg" class="text-sm font-semibold text-emerald-300">
+          Keep that positive energy going! ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. DAILY HEALTH SCORE SECTION -->
+    <section class="wellness-card card-green p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      
+      <!-- Circular Ring Display (5 Cols) -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center text-center">
+        <h3 class="text-sm font-bold text-emerald-400 uppercase tracking-wide mb-4">Daily Health Score</h3>
+        
+        <div class="relative w-44 h-44 flex items-center justify-center">
+          <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" class="circle-bg" />
+            <circle id="score-circle-ring" cx="60" cy="60" r="54" class="circle-progress stroke-emerald-400" style="stroke-dasharray: 339; stroke-dashoffset: 60;" />
+          </svg>
+          <div class="absolute">
+            <div id="daily-health-score-val" class="text-4xl font-extrabold text-emerald-300">82</div>
+            <div class="text-xs font-semibold text-emerald-400">out of 100</div>
+          </div>
+        </div>
+
+        <p id="health-score-feedback-msg" class="text-sm font-semibold text-emerald-300 mt-4">
+          You’re doing great today! 🌿
+        </p>
+      </div>
+
+      <!-- Breakdown Bars (7 Cols) -->
+      <div class="lg:col-span-7 space-y-4">
+        <h4 class="font-bold text-gray-100">Score Breakdown</h4>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Hydration</span>
+            <span id="score-bar-water-text">75%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-water" class="progress-bar-fill" style="width: 75%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Exercise</span>
+            <span id="score-bar-exercise-text">80%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-exercise" class="progress-bar-fill" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Sleep</span>
+            <span id="score-bar-sleep-text">90%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-sleep" class="progress-bar-fill" style="width: 90%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Meals</span>
+            <span id="score-bar-meals-text">85%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-meals" class="progress-bar-fill" style="width: 85%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Habits</span>
+            <span id="score-bar-habits-text">80%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-habits" class="progress-bar-fill" style="width: 80%;"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 10. WEEKLY PROGRESS CHART & DAILY MOTIVATION -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Weekly Bar Graph (8 Cols) -->
+      <section class="lg:col-span-8 wellness-card p-8 space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+              <span>📈</span> Weekly Progress
+            </h2>
+            <p class="text-sm text-gray-400">Your average health performance this week.</p>
+          </div>
+          <a href="progress.html" class="text-xs font-bold text-emerald-400 hover:underline">Detailed Analytics →</a>
+        </div>
+
+        <div id="weekly-bars-container" class="flex items-end justify-between gap-3 pt-6 h-52">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Motivation Card (4 Cols) -->
+      <section class="lg:col-span-4 wellness-card bg-gradient-to-br from-slate-900 to-emerald-950/60 p-8 flex flex-col justify-between space-y-6 border border-emerald-500/30">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-3 py-1 rounded-full border border-emerald-700">Daily Motivation</span>
+          <p id="motivational-quote-text" class="text-xl font-bold text-gray-100 mt-6 leading-relaxed italic">
+            “Small steps every day create big changes.”
+          </p>
+        </div>
+
+        <button onclick="nextQuote()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-2xl shadow-md transition-all">
+          New Motivation ✨
+        </button>
+      </section>
+
+    </div>
+
+    <!-- 11. QUICK ACTIONS BAR -->
+    <section class="bg-slate-900/90 p-6 rounded-3xl border border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h3 class="font-bold text-gray-100">Quick Actions</h3>
+        <p class="text-xs text-gray-400">Easily log routines, habits, water, or workouts.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button onclick="openModal('modal-add-routine')" class="bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 text-xs font-bold px-4 py-2.5 rounded-xl border border-emerald-700">
+          + Add Routine
+        </button>
+        <button onclick="openModal('modal-add-habit')" class="bg-teal-950/80 hover:bg-teal-900 text-teal-300 text-xs font-bold px-4 py-2.5 rounded-xl border border-teal-700">
+          + Add Habit
+        </button>
+        <button onclick="addWaterPreset(1, event)" class="bg-sky-950/80 hover:bg-sky-900 text-sky-300 text-xs font-bold px-4 py-2.5 rounded-xl border border-sky-700">
+          + Log Water
+        </button>
+        <button onclick="selectExercise('Quick Walk', 15, 80)" class="bg-purple-950/80 hover:bg-purple-900 text-purple-300 text-xs font-bold px-4 py-2.5 rounded-xl border border-purple-700">
+          + Start Exercise
+        </button>
+      </div>
+    </section>
+
+    <!-- 12. PROGRESS ACHIEVEMENTS SECTION -->
+    <section class="space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+            <span>🏆</span> Achievements & Badges
+          </h2>
+          <p class="text-sm text-gray-400">Unlock wellness milestones as you build habits.</p>
+        </div>
+        <a href="progress.html" class="text-xs font-bold text-emerald-400 hover:underline">View Trophy Room →</a>
+      </div>
+
+      <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: ADD ROUTINE -->
+  <div id="modal-add-routine" class="modal-overlay">
+    <div class="modal-content">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-gray-100">Add New Routine Task</h3>
+        <button onclick="closeModal('modal-add-routine')" class="text-gray-400 hover:text-gray-200 text-xl font-bold">✕</button>
+      </div>
+
+      <form id="form-add-routine" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Activity Name</label>
+          <input type="text" id="new-routine-title" required placeholder="e.g., Evening Walk 🏃" class="w-full px-4 py-2.5 rounded-xl border border-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-900 text-gray-100">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Time</label>
+            <input type="time" id="new-routine-time" required class="w-full px-4 py-2.5 rounded-xl border border-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-900 text-gray-100">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Category</label>
+            <select id="new-routine-category" class="w-full px-4 py-2.5 rounded-xl border border-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-900 text-gray-100">
+              <option value="Morning">Morning 🌅</option>
+              <option value="Hydration">Hydration 💧</option>
+              <option value="Fitness">Fitness 🏃</option>
+              <option value="Food">Food 🥗</option>
+              <option value="Work">Work 💻</option>
+              <option value="Relaxation">Relaxation 📖</option>
+              <option value="Sleep">Sleep 😴</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" onclick="closeModal('modal-add-routine')" class="px-5 py-2.5 rounded-xl border border-slate-700 text-gray-300 font-semibold text-sm">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-md">Add Task (+20 XP)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD HABIT -->
+  <div id="modal-add-habit" class="modal-overlay">
+    <div class="modal-content">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-gray-100">Create Custom Habit</h3>
+        <button onclick="closeModal('modal-add-habit')" class="text-gray-400 hover:text-gray-200 text-xl font-bold">✕</button>
+      </div>
+
+      <form id="form-add-habit" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Habit Name</label>
+          <input type="text" id="new-habit-title" required placeholder="e.g., Read 10 pages" class="w-full px-4 py-2.5 rounded-xl border border-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-900 text-gray-100">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Short Description</label>
+          <input type="text" id="new-habit-desc" placeholder="e.g., Self-improvement book" class="w-full px-4 py-2.5 rounded-xl border border-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-900 text-gray-100">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Emoji Icon</label>
+          <input type="text" id="new-habit-icon" placeholder="📖" value="📖" class="w-full px-4 py-2.5 rounded-xl border border-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-900 text-gray-100">
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" onclick="closeModal('modal-add-habit')" class="px-5 py-2.5 rounded-xl border border-slate-700 text-gray-300 font-semibold text-sm">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-md">Save Habit (+20 XP)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EXERCISE LIVE TIMER -->
+  <div id="modal-exercise-timer" class="modal-overlay">
+    <div class="modal-content text-center">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="timer-exercise-title" class="text-xl font-bold text-gray-100">Active Workout</h3>
+        <button onclick="closeModal('modal-exercise-timer')" class="text-gray-400 hover:text-gray-200 text-xl font-bold">✕</button>
+      </div>
+
+      <div class="my-6 flex justify-center">
+        <div class="relative w-48 h-48 flex items-center justify-center">
+          <svg class="w-full h-full transform -rotate-90" viewBox="0 0 240 240">
+            <circle cx="120" cy="120" r="100" class="circle-bg" stroke-width="12" />
+            <circle id="timer-circle-ring" cx="120" cy="120" r="100" class="circle-progress stroke-emerald-400" stroke-width="12" style="stroke-dasharray: 628; stroke-dashoffset: 0;" />
+          </svg>
+          <div class="absolute text-center">
+            <div id="timer-display" class="text-5xl font-black text-emerald-400 tracking-wider font-mono">25:00</div>
+            <p class="text-xs text-gray-400 mt-2 font-medium">Keep up the rhythm!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button id="btn-timer-start-pause" onclick="toggleTimerStartPause()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-2.5 rounded-2xl shadow-md transition-all text-sm">
+          ▶️ Start Workout
+        </button>
+        <button onclick="resetTimer()" class="bg-slate-800 hover:bg-slate-700 text-gray-200 font-semibold px-4 py-2.5 rounded-2xl text-sm">
+          🔄 Reset
+        </button>
+        <button onclick="finishWorkout()" class="bg-slate-900 hover:bg-black text-white font-semibold px-5 py-2.5 rounded-2xl shadow-md text-sm border border-slate-700">
+          Finish & Claim +50 XP ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 mt-20 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div>
+        <a href="index.html" class="flex items-center gap-2 text-2xl font-bold text-emerald-400">
+          <span>🌿</span> MyDaily
+        </a>
+        <p class="text-xs text-gray-400 mt-1">Your everyday companion for healthier habits and better routines.</p>
+      </div>
+
+      <div class="flex items-center gap-6 text-sm text-gray-400">
+        <a href="index.html" class="hover:text-emerald-400">Home</a>
+        <a href="routine.html" class="hover:text-emerald-400">Routine</a>
+        <a href="health.html" class="hover:text-emerald-400">Health</a>
+        <a href="progress.html" class="hover:text-emerald-400">Progress</a>
+      </div>
+
+      <div class="flex items-center gap-4 text-gray-500 text-lg">
+        <span>🌱</span>
+        <span>💧</span>
+        <span>🏃</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Script JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>

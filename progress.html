@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress & Analytics – MyDaily Companion</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen font-sans">
+
+  <!-- Ambient Animated Background Blobs -->
+  <div class="bg-ambient-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 header-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <a href="index.html" class="flex items-center gap-2 text-2xl font-bold text-emerald-400">
+        <span class="text-3xl">🌿</span>
+        <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 bg-clip-text text-transparent">MyDaily</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="routine.html" class="nav-link">My Routine</a>
+        <a href="health.html" class="nav-link">Health</a>
+        <a href="index.html#habits" class="nav-link">Habits</a>
+        <a href="progress.html" class="nav-link active">Progress</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-4">
+        <!-- Header XP Progress Widget -->
+        <div class="xp-header-widget">
+          <span id="header-user-level">Lvl 3</span>
+          <div class="w-16 h-2 bg-emerald-900/60 rounded-full overflow-hidden">
+            <div id="header-xp-bar" class="h-full bg-emerald-400 transition-all" style="width: 70%;"></div>
+          </div>
+          <span id="header-user-xp" class="text-xs font-extrabold">350/400 XP</span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-emerald-950/60 text-emerald-300 px-3.5 py-1.5 rounded-full border border-emerald-500/30 text-xs font-semibold">
+          <span>📅</span>
+          <span id="header-date">Today</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+
+    <!-- Banner -->
+    <div class="wellness-card p-8 bg-gradient-to-r from-slate-900 via-emerald-950/40 to-slate-900 flex flex-wrap items-center justify-between gap-6 border border-emerald-500/30">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-3 py-1 rounded-full border border-emerald-700">Analytics & Badges</span>
+        <h1 class="text-3xl font-extrabold text-gray-100 mt-2">Progress & Trophy Room</h1>
+        <p class="text-sm text-gray-400 mt-1">Review your weekly performance, active streak, daily health score breakdown, and unlocked badges.</p>
+      </div>
+
+      <div class="flex items-center gap-4 bg-slate-900/80 p-4 rounded-2xl border border-slate-700 shadow-sm">
+        <div class="text-3xl">🔥</div>
+        <div>
+          <div class="text-xs font-bold text-gray-400">Active Streak</div>
+          <div class="text-xl font-extrabold text-emerald-400">7 Days</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. HEALTH SCORE DEEP-DIVE -->
+    <section class="wellness-card card-green p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 flex flex-col items-center text-center">
+        <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-wide mb-4">Overall Health Rating</h3>
+        <div class="relative w-44 h-44 flex items-center justify-center">
+          <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" class="circle-bg" />
+            <circle id="score-circle-ring" cx="60" cy="60" r="54" class="circle-progress stroke-emerald-400" style="stroke-dasharray: 339; stroke-dashoffset: 60;" />
+          </svg>
+          <div class="absolute">
+            <div id="daily-health-score-val" class="text-4xl font-extrabold text-emerald-300">82</div>
+            <div class="text-xs font-semibold text-emerald-400">out of 100</div>
+          </div>
+        </div>
+        <p id="health-score-feedback-msg" class="text-sm font-semibold text-emerald-300 mt-4">
+          You're doing great today! 🌿
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+        <h4 class="font-bold text-gray-100">5-Metric Score Breakdown</h4>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Hydration (20%)</span>
+            <span id="score-bar-water-text">75%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-water" class="progress-bar-fill" style="width: 75%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Exercise (20%)</span>
+            <span id="score-bar-exercise-text">80%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-exercise" class="progress-bar-fill" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Sleep (20%)</span>
+            <span id="score-bar-sleep-text">90%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-sleep" class="progress-bar-fill" style="width: 90%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Meals (20%)</span>
+            <span id="score-bar-meals-text">85%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-meals" class="progress-bar-fill" style="width: 85%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Habits (20%)</span>
+            <span id="score-bar-habits-text">80%</span>
+          </div>
+          <div class="progress-container">
+            <div id="score-bar-habits" class="progress-bar-fill" style="width: 80%;"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. WEEKLY BAR GRAPH -->
+    <section class="wellness-card p-8 space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+            <span>📈</span> Weekly Health Performance
+          </h2>
+          <p class="text-sm text-gray-400">Historical performance across Monday to Sunday.</p>
+        </div>
+      </div>
+
+      <div id="weekly-bars-container" class="flex items-end justify-between gap-3 pt-6 h-56">
+        <!-- Rendered by script.js -->
+      </div>
+    </section>
+
+    <!-- 3. BADGES MATRIX -->
+    <section class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
+          <span>🏆</span> Achievement Badges
+        </h2>
+        <p class="text-sm text-gray-400">Complete daily milestones to unlock all badges.</p>
+      </div>
+
+      <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
+        <!-- Rendered by script.js -->
+      </div>
+    </section>
+
+    <!-- 4. WELLNESS REFLECTION NOTES -->
+    <section class="wellness-card p-8 space-y-4">
+      <h3 class="font-bold text-gray-100 text-lg flex items-center gap-2">
+        <span>📝</span> Daily Reflection Journal
+      </h3>
+      <p class="text-xs text-gray-400">Jot down how you felt today, wins, and goals for tomorrow (+20 XP).</p>
+
+      <textarea id="journal-notes" rows="4" placeholder="Write your reflection notes here..." class="w-full p-4 rounded-2xl border border-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-slate-900 text-gray-100"></textarea>
+      
+      <div class="flex justify-end">
+        <button onclick="saveJournalNotes(event)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl shadow-md text-sm">
+          Save Journal Note (+20 XP)
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800 py-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-gray-400">
+      🌿 MyDaily – Your Everyday Wellness Companion
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const notes = localStorage.getItem("MyDaily_Journal");
+      if (notes) {
+        document.getElementById("journal-notes").value = notes;
+      }
+    });
+
+    function saveJournalNotes(event) {
+      const val = document.getElementById("journal-notes").value;
+      localStorage.setItem("MyDaily_Journal", val);
+      if (window.addXP) addXP(20, event ? event.target : null);
+      showToast("Journal note saved (+20 XP)! 📝", "✨");
+    }
+  </script>
+</body>
+</html>
